@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>혚쾌 월드컵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182033;background:linear-gradient(180deg,#eaf4fc 0,#f7faff 48%,#fff 100%);min-height:100vh}.shell{width:min(100%,480px);margin:0 auto;padding:22px 18px 56px}.top{display:flex;align-items:center;gap:12px}.back{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#738095;text-decoration:none;box-shadow:0 5px 18px rgba(36,89,140,.08)}.eyebrow{margin:0;color:#3b82f6;font-size:10px;font-weight:900;letter-spacing:.17em}.top h1{margin:3px 0 0;font-size:20px;letter-spacing:-.04em}.intro{margin:24px 0 18px;padding:20px;border:1px solid rgba(255,255,255,.9);border-radius:24px;background:rgba(255,255,255,.72);box-shadow:0 12px 34px rgba(31,92,150,.08);backdrop-filter:blur(14px)}.intro h2{margin:0;font-size:18px;letter-spacing:-.04em}.intro p{margin:8px 0 0;color:#8591a5;font-size:12px;line-height:1.65}.create,.manage-link{display:block;margin-top:12px;padding:13px 16px;border-radius:15px;text-align:center;text-decoration:none;font-size:12px;font-weight:900}.create{background:#3b82f6;color:#fff;box-shadow:0 8px 20px rgba(59,130,246,.2)}.create.off{pointer-events:none;background:#dce3ec;color:#8793a5;box-shadow:none}.manage-link{border:1px solid #cfe2f7;background:#f7fbff;color:#3d7fc1}.tools{display:flex;align-items:center;margin:20px 2px 10px}.tools h3{margin:0;font-size:13px}.count{margin-left:auto;color:#9aa6b7;font-size:10px;font-weight:800}.search{width:100%;margin-bottom:12px;padding:12px 14px;border:1px solid #e6edf5;border-radius:14px;background:rgba(255,255,255,.8);font:inherit;font-size:12px;outline:none}.search:focus{border-color:#93c5fd}.list{display:flex;flex-direction:column;gap:10px}.card{padding:15px;border:1px solid #edf1f6;border-radius:20px;background:rgba(255,255,255,.86);box-shadow:0 5px 18px rgba(33,68,105,.05)}.card.off{opacity:.65}.card-head{display:flex;align-items:center;gap:11px}.icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:#f6f9fd;font-size:20px}.meta{min-width:0;flex:1}.meta h4{overflow:hidden;margin:0;font-size:13px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}.meta p{margin:5px 0 0;color:#9aa6b7;font-size:10px;font-weight:700}.badge{display:inline-block;margin-left:5px;padding:3px 6px;border-radius:999px;background:#eaf3ff;color:#3b82f6;font-size:8px}.badge.off{background:#eef0f3;color:#8a94a3}.actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}.actions.manage{grid-template-columns:1fr 1fr 1fr}.actions a,.actions button{border:0;padding:10px;border-radius:12px;text-align:center;text-decoration:none;font:inherit;font-size:10px;font-weight:900;cursor:pointer}.play{background:#3b82f6;color:#fff}.edit{background:#eef5ff;color:#3b82f6}.toggle{background:#f0f4f8;color:#627083}.delete{background:#fff0f0;color:#ef5b5b}.empty{padding:44px 20px;border:1px dashed #dbe4ef;border-radius:20px;color:#9aa6b7;text-align:center;font-size:11px;font-weight:700}.status{padding:50px 0;color:#9aa6b7;text-align:center;font-size:11px;font-weight:800}.foot{margin-top:28px;text-align:center}.foot a{color:#b0bac8;text-decoration:none;font-size:10px;font-weight:800}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><a class="back" href="./index.html" aria-label="월드컵으로 돌아가기">←</a><div><p class="eyebrow">WORLDCUP COLLECTION</p><h1>혚쾌 월드컵</h1></div></header>
+    <section class="intro"><h2 id="introTitle">원하는 월드컵을 골라보세요</h2><p id="introText">공개된 월드컵을 선택해 바로 시작할 수 있어요.</p><a id="createButton" class="create off" href="./index.html?create=1">사용자 생성 설정 확인 중…</a><a id="manageButton" class="manage-link" href="./bridge.html?manage=1">내가 만든 월드컵 관리</a></section>
+    <div class="tools"><h3 id="sectionTitle">월드컵 목록</h3><span id="count" class="count"></span></div>
+    <input id="search" class="search" type="search" placeholder="월드컵 제목 검색">
+    <div id="catalog" class="status">월드컵을 불러오는 중…</div>
+    <footer class="foot"><a href="./index.html">월드컵 메인으로 돌아가기</a></footer>
+  </main>
+  <script>
+    (() => {
+      const SUPABASE_URL = "https://aiuwbwtknaceghkzporx.supabase.co";
+      const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdXdid3RrbmFjZWdoa3pwb3J4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE1MjM0MTEsImV4cCI6MjA5NzA5OTQxMX0.8SRwD8aS_UiPHMKsLw6O5wIZo4rc-Ep5bT3MljmQHIE";
+      let cups = [];
+      const manageMode = new URLSearchParams(location.search).get("manage") === "1";
+      let managementPassword = "";
+      const escapeHtml = value => { const node = document.createElement("div"); node.textContent = String(value ?? ""); return node.innerHTML; };
+      async function rest(path) { const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } }); if (!response.ok) throw new Error(`목록 조회 실패 (${response.status})`); return response.json(); }
+      async function api(action, body = {}, password = "") { const response = await fetch(`${SUPABASE_URL}/functions/v1/hq-worldcup-admin`, { method:"POST", headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,"Content-Type":"application/json",...(password?{"x-worldcup-edit-token":password}:{})}, body:JSON.stringify({action,...body}) }); const result = await response.json().catch(()=>({})); if (!response.ok || !result.ok) throw new Error(result.error || "요청 처리 실패"); return result; }
+      function render() {
+        const query = document.getElementById("search").value.trim().toLowerCase();
+        const filtered = cups.filter(cup => !query || String(cup.title).toLowerCase().includes(query));
+        document.getElementById("count").textContent = `${filtered.length}개`;
+        document.getElementById("catalog").className = "list";
+        document.getElementById("catalog").innerHTML = filtered.length ? filtered.map(cup => {
+          const rawId = String(cup.legacy_cup_id || cup.id); const id = encodeURIComponent(rawId); const active = cup.is_active !== false;
+          if (manageMode) return `<article class="card ${active ? "" : "off"}"><div class="card-head"><div class="icon">${escapeHtml(cup.icon || "🏆")}</div><div class="meta"><h4>${escapeHtml(cup.title)}</h4><p>후보 ${Number(cup.candidate_count || 0).toLocaleString("ko-KR")}개<span class="badge ${active ? "" : "off"}">${active ? "목록 ON" : "목록 OFF"}</span></p></div></div><div class="actions manage"><a class="edit" href="./index.html?editCup=${id}">수정</a><button class="toggle" data-toggle="${escapeHtml(rawId)}" data-active="${active}">${active ? "OFF로" : "ON으로"}</button><button class="delete" data-delete="${escapeHtml(rawId)}">삭제</button></div></article>`;
+          return `<article class="card"><div class="card-head"><div class="icon">${escapeHtml(cup.icon || "🏆")}</div><div class="meta"><h4>${escapeHtml(cup.title)}</h4><p>후보 ${Number(cup.candidate_count || 0).toLocaleString("ko-KR")}개${cup.created_by_user === true ? '<span class="badge">사용자 생성</span>' : ""}</p></div></div><div class="actions"><a class="play" href="./index.html?playCup=${id}">월드컵 시작</a></div></article>`;
+        }).join("") : `<div class="empty">${manageMode ? "이 브라우저에서 만든 월드컵이 없습니다." : "검색 조건에 맞는 월드컵이 없습니다."}</div>`;
+      }
+      async function load() {
+        try {
+          if (manageMode && !managementPassword) {
+            managementPassword = prompt("내가 만든 월드컵의 관리 비밀번호를 입력해 주세요.") || "";
+            if (!managementPassword) { window.location.replace('./bridge.html'); return; }
+          }
+          const configPromise = api("settings-get");
+          const rowsPromise = manageMode ? api("user-owned-list", {}, managementPassword).then(result=>result.cups) : rest("hq_worldcup_public?select=*&order=sort_order.asc,id.asc");
+          const [rows, config] = await Promise.all([rowsPromise, configPromise]); cups = rows;
+          const button = document.getElementById("createButton");
+          button.textContent = config.allowUserEdits ? "＋ 나만의 월드컵 만들기" : "현재 사용자 월드컵 만들기 OFF";
+          button.classList.toggle("off", !config.allowUserEdits);
+          if (manageMode) { document.getElementById("introTitle").textContent = "내가 만든 월드컵 관리"; document.getElementById("introText").textContent = "입력한 비밀번호로 만든 월드컵만 표시됩니다."; document.getElementById("sectionTitle").textContent = "내 월드컵 목록"; const manage=document.getElementById("manageButton"); manage.textContent="다른 비밀번호로 관리"; manage.href="#"; manage.onclick=()=>{managementPassword="";location.reload();}; cups.forEach(cup=>sessionStorage.setItem(`hq-worldcup-edit-password-${cup.legacy_cup_id}`,managementPassword)); }
+          render();
+        } catch (error) { document.getElementById("catalog").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; }
+      }
+      document.getElementById("search").addEventListener("input", render);
+      document.getElementById("catalog").addEventListener("click", async event => {
+        const toggle = event.target.closest("[data-toggle]"); const remove = event.target.closest("[data-delete]"); const target = toggle || remove; if (!target) return;
+        const id = target.dataset.toggle || target.dataset.delete; let password = managementPassword;
+        try {
+          if (toggle) await api("user-toggle", {id,isActive:toggle.dataset.active !== "true"}, password);
+          else { password = prompt("월드컵을 삭제하려면 관리 비밀번호를 다시 입력해 주세요.") || ""; if (!password) return; if (!confirm("이 월드컵을 정말 삭제할까요? 삭제 후 복구할 수 없습니다.")) return; await api("user-delete", {id}, password); }
+          await load();
+        } catch (error) { alert(error.message); }
+      });
+      load();
+    })();
+  </script>
+</body>
+</html>
