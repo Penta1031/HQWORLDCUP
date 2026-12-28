@@ -23,7 +23,7 @@
         /* 공통 */
         .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: 16px; }
         .btn { min-height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--panel2); color: var(--ink); transition: background .15s; }
-        .btn:hover { background: #303036; } .btn.red { background: var(--red); } .btn.red:hover { background: var(--red2); }
+        .btn.red { background: var(--red); } @media (hover:hover) { .btn:hover { background: #303036; } .btn.red:hover { background: var(--red2); } }
         .btn.white { background: #fff; color: #111; } .btn:disabled { opacity: .35; }
         .lnk { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--dim); padding-inline: 6px; } .lnk:hover { color: #fff; }
         #main-header { background: rgba(14,14,16,.88); border-color: var(--line); } body[data-view^="admin"] #main-header { background: rgba(255,255,255,.9); border-color: #e5e7eb; }
@@ -68,7 +68,7 @@
         /* 결과 */
         .res { display: grid; gap: 22px; padding-block: 18px 40px; justify-items: center; text-align: center; }
         .res .pic { position: relative; width: min(100%, 400px); aspect-ratio: 4/5; max-height: 56dvh; border-radius: 22px; overflow: hidden; background: #000; border: 4px solid var(--red); } .res .pic > :is(img,video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .res .pic > .bl { object-fit: cover; filter: blur(22px) brightness(.45); scale: 1.2; }
-        .res .pic.say { aspect-ratio: auto; min-height: 260px; font-size: clamp(24px, 7vw, 36px); border: 0; padding: 34px 22px; }
+        .res .pic.say { background: var(--red); aspect-ratio: auto; min-height: 260px; font-size: clamp(24px, 7vw, 36px); border: 0; padding: 34px 22px; }
         .res h2 { font-size: clamp(24px, 6.5vw, 34px); font-weight: 900; line-height: 1.25; } .res p { color: var(--dim); font-size: 15px; margin-top: 6px; }
         .res .go { width: min(100%, 400px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .res .go .w { grid-column: 1/-1; }
         /* 창 */
@@ -80,7 +80,7 @@
         .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .box .full { width: 100%; }
         #bracket-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 8px; } #bracket-options .btn:first-child { grid-column: 1/-1; }
         .sheet { width: 100%; max-width: 560px; max-height: 86dvh; background: var(--panel); border-radius: 22px 22px 0 0; padding: 20px 16px 0; display: flex; flex-direction: column; transition: transform .3s; }
-        .rk { width: 100%; display: grid; grid-template-columns: 30px 48px minmax(0,1fr) auto; gap: 10px; align-items: center; text-align: left; padding: 8px 6px; border-radius: 12px; } .rk:hover { background: var(--panel2); } .rk.t { grid-template-columns: 30px minmax(0,1fr) auto; }
+        .rk { width: 100%; display: grid; grid-template-columns: 30px 48px minmax(0,1fr) auto; gap: 10px; align-items: center; text-align: left; padding: 8px 6px; border-radius: 12px; } @media (hover:hover) { .rk:hover { background: var(--panel2); } } .rk.t { grid-template-columns: 30px minmax(0,1fr) auto; }
         .rk > b { text-align: center; font-size: 16px; color: var(--dim); } .rk.top > b { color: var(--red2); font-size: 20px; } .rk .im { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #000; } .rk .im > * { width: 100%; height: 100%; object-fit: cover; }
         .rk strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; } .rk i { display: block; height: 4px; margin-top: 6px; border-radius: 9px; background: var(--red); } .rk em { font-style: normal; font-weight: 800; font-size: 15px; color: var(--dim); } .rk.top em { color: #fff; }
         @media (min-width: 760px) {
@@ -88,6 +88,25 @@
             .cups { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px 16px; }
             .duel { grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: 1fr; gap: 14px; } .vs { width: 68px; height: 68px; font-size: 22px; } .side .q { padding-inline: 48px; } .side .cap { font-size: 18px; min-height: 88px; }
             #ranking-modal { align-items: center; } .sheet { border-radius: 22px; }
+        }
+        /* 폰 화면 (기준) */
+        .side .q, .say, .res h2, .cup h3 { text-wrap: balance; }
+        .back { display: none; }
+        @media (max-width: 759px) {
+            .hero .split { aspect-ratio: 16/9; } .hero .txt { padding: 16px; } .hero h1 { font-size: clamp(25px, 7.6vw, 36px); white-space: nowrap; } .hero h1 br { display: none; } .hero p { margin: 4px 0 14px; font-size: 15px; }
+            .sec { margin: 24px 0 12px; }
+            body[data-view="game"] #main-header { display: none !important; }
+            .back { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: -12px; font-size: 18px; }
+            .info > b { flex: 1; font-size: 20px; }
+            .game { min-height: 100dvh; padding-block: 4px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
+            .bar { height: 4px; margin-top: -4px; }
+            .duel { gap: 8px; min-height: 400px; }
+            .side .cap { min-height: 42px; padding: 7px 12px; }
+            #side-0 .cap { order: -1; } #side-0 .zoom { top: auto; bottom: 8px; }
+            .side .q { font-size: clamp(23px, 7vw, 30px); padding: 34px 18px; }
+            .say2 #side-0 .zoom { top: 4px; bottom: auto; } .say2 #side-1 .zoom { bottom: 4px; }
+            #bracket-modal { align-items: flex-end; padding: 0; } #bracket-modal .box { max-width: none; border-radius: 22px 22px 0 0; border-width: 1px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); } #bracket-options .btn { min-height: 54px; font-size: 16px; }
+            .res { gap: 16px; padding-block: 12px 28px; } .res .pic { max-height: 46dvh; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
     </style>
@@ -550,7 +569,7 @@
             };
             document.getElementById('app-content').innerHTML = `<div class="wrap fade-in pb-10">
                 <div class="top"><a class="lnk" href="https://hq-record.vercel.app/"><i class="fa-solid fa-arrow-left"></i>메인으로</a><div class="flex"><button class="lnk" onclick="window.openGuide()"><i class="fa-solid fa-circle-question"></i>가이드</button><button class="lnk" onclick="window.shareWorldcupList()"><i class="fa-solid fa-share-nodes"></i>공유</button></div></div>
-                <section class="hero">${pics.length === 2 ? splitHtml(pics) : ''}<div class="txt"><h1>🦊 혚쾌 🐰<br>월드컵</h1><p>후보 ${all.items.length}개 중 단 하나를 골라 주세요.</p>
+                <section class="hero">${pics.length === 2 ? splitHtml(pics) : ''}<div class="txt"><h1>🦊 혚쾌<br> 월드컵 🐰</h1><p>후보 ${all.items.length}개 중 단 하나를 골라 주세요.</p>
                     ${all.items.length >= 4 ? `<div class="row"><button class="btn red grow" onclick="window.showBracketModal('all')"><i class="fa-solid fa-play"></i>전체로 시작</button><button class="btn" onclick="window.openRanking('all')"><i class="fa-solid fa-crown"></i>랭킹</button></div>` : ''}</div></section>
                 <h2 class="sec">주제별 월드컵</h2><div class="cups">${WORLD_CUPS.map(card).join('')}</div>
                 <div class="text-center mt-10"><button onclick="window.goAdmin()" class="lnk">관리자</button></div></div>`;
@@ -607,7 +626,7 @@
         window.renderGame = function() {
             if (!selectedCup || !roundItems.length) return;
             const app = document.getElementById('app-content'), total = roundItems.length, matches = Math.ceil(total / 2), now = Math.floor(matchIndex / 2) + 1;
-            const head = `<div class="info"><b>${total === 2 ? '결승전' : `${total}강`}<span>${now} / ${matches}</span></b><button class="lnk" onclick="window.undoPick()" ${undoStack.length ? '' : 'disabled style="opacity:.3"'}><i class="fa-solid fa-rotate-left"></i>되돌리기</button></div><div class="bar"><i style="width:${(now - 1) / matches * 100}%"></i></div>`;
+            const head = `<div class="info"><button class="back" onclick="window.goHome()" aria-label="홈으로"><i class="fa-solid fa-chevron-left"></i></button><b>${total === 2 ? '결승전' : `${total}강`}<span>${now} / ${matches}</span></b><button class="lnk" onclick="window.undoPick()" ${undoStack.length ? '' : 'disabled style="opacity:.3"'}><i class="fa-solid fa-rotate-left"></i>되돌리기</button></div><div class="bar"><i style="width:${(now - 1) / matches * 100}%"></i></div>`;
             const first = roundItems[matchIndex], second = roundItems[matchIndex + 1];
             if (!second) {
                 app.innerHTML = `<div class="wrap game fade-in">${head}<div class="res my-auto"><h2>${esc(first.name)}</h2><p>짝이 없어서 다음 라운드로 바로 올라가요.</p><button class="btn red" onclick="window.handlePick(0)">다음으로</button></div></div>`;
