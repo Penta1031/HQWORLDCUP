@@ -460,7 +460,7 @@
                     items: candidatesByCup.get(String(row.id)) || []
                 }));
                 // 글로만 된 후보가 많은 월드컵(명대사)은 대사를 크게 보여준다
-                WORLD_CUPS.forEach(cup => { cup.quote = cup.items.filter(item => !item.mediaUrl && !item.sourceUrl).length * 3 >= cup.items.length; cup.items.forEach(item => { item.quote = !item.mediaUrl && (cup.quote || !item.sourceUrl); }); });
+                WORLD_CUPS.forEach(cup => { cup.quote = cup.title.includes('명대사') || cup.items.filter(item => !item.mediaUrl && !item.sourceUrl).length * 3 >= cup.items.length; cup.items.forEach(item => { item.quote = !item.mediaUrl && (cup.quote || !item.sourceUrl); }); });
                 isDbLoaded = true;
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('winnerId')) checkDeepLink();
@@ -515,8 +515,9 @@
 
         function getUnifiedCup() {
             let allItems = [];
+            const seen = new Set();
             WORLD_CUPS.forEach(cup => {
-                cup.items.forEach(item => { allItems.push({ ...item, originalCupId: cup.id }); });
+                cup.items.forEach(item => { const key = cup.quote ? item.name.trim() : ''; if (key && seen.has(key)) return; seen.add(key); allItems.push({ ...item, originalCupId: cup.id }); });
             });
             return { id: 'all', title: '🦊 혚쾌 월드컵 🐰', icon: '❣️', items: allItems };
         }
