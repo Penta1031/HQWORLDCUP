@@ -540,7 +540,8 @@
 
         window.renderHome = function() {
             const all = getUnifiedCup();
-            const pics = byWins(all.items.filter(item => item.mediaUrl && !item.isVideo)).slice(0, 2);
+            const stills = items => byWins(items.filter(item => item.mediaUrl && !item.isVideo)), selfies = stills(WORLD_CUPS.find(cup => cup.title.includes('셀카'))?.items || []);
+            const pics = (selfies.length > 1 ? selfies : stills(all.items)).slice(0, 2);
             const card = cup => {
                 const top = byWins(cup.items), media = top.filter(item => item.mediaUrl).slice(0, 2);
                 const pic = !cup.quote && media.length === 2 ? splitHtml(media) : `<div class="say pic">${esc(top[0]?.name || cup.icon)}</div>`;
